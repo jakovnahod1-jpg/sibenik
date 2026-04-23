@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+
+<html lang="hr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Šibenik — Krešimirov grad</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+```
+:root {
+  --sea:    #1b3a52;
+  --stone:  #c9b89a;
+  --sand:   #f7f3ec;
+  --rust:   #a0522d;
+  --sky:    #d6e8f0;
+  --white:  #ffffff;
+  --dark:   #111820;
+  --mid:    #5a5248;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Jost', sans-serif;
+  background: var(--sand);
+  color: var(--dark);
+  overflow-x: hidden;
+}
+
+/* ─── HERO ─── */
+.hero {
+  position: relative;
+  height: 100vh;
+  min-height: 600px;
+  background: var(--sea);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+}
+
+/* Animated geometric sea layers */
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(175deg, #0d2233 0%, #1b3a52 40%, #2e6080 70%, #4a8fa8 100%);
+}
+
+.wave {
+  position: absolute;
+  bottom: 0; left: -10%;
+  width: 120%;
+  height: 260px;
+  border-radius: 50% 50% 0 0 / 60px;
+  animation: wavePulse 8s ease-in-out infinite alternate;
+}
+.wave-1 { background: rgba(196,168,130,0.13); bottom: 60px; animation-delay: 0s; }
+.wave-2 { background: rgba(196,168,130,0.09); bottom: 30px; animation-delay: 2s; }
+.wave-3 { background: rgba(247,243,236,0.06); bottom: 0;    animation-delay: 4s; }
+
+@keyframes wavePulse {
+  from { transform: scaleX(1)   translateY(0); }
+  to   { transform: scaleX(1.04) translateY(-12px); }
+}
+
+/* Stars / particles */
+.stars {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(1px 1px at 15% 20%, rgba(255,255,255,.4) 0%, transparent 100%),
+    radial-gradient(1px 1px at 40% 8%,  rgba(255,255,255,.3) 0%, transparent 100%),
+    radial-gradient(1px 1px at 72% 15%, rgba(255,255,255,.5) 0%, transparent 100%),
+    radial-gradient(1px 1px at 85% 30%, rgba(255,255,255,.3) 0%, transparent 100%),
+    radial-gradient(1px 1px at 55% 5%,  rgba(255,255,255,.4) 0%, transparent 100%),
+    radial-gradient(1px 1px at 30% 35%, rgba(255,255,255,.2) 0%, transparent 100%);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 10;
+  padding: 0 60px 80px;
+  animation: heroFadeIn 1.2s ease both;
+}
+
+@keyframes heroFadeIn {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.hero-kicker {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--stone);
+  margin-bottom: 18px;
+  opacity: 0;
+  animation: heroFadeIn 1s ease 0.3s both;
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(3.5rem, 9vw, 8rem);
+  font-weight: 400;
+  color: var(--white);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  opacity: 0;
+  animation: heroFadeIn 1s ease 0.5s both;
+}
+
+.hero h1 em {
+  font-style: italic;
+  color: var(--stone);
+}
+
+.hero-sub {
+  margin-top: 24px;
+  font-size: 15px;
+  font-weight: 300;
+  color: rgba(255,255,255,0.6);
+  max-width: 480px;
+  line-height: 1.7;
+  opacity: 0;
+  animation: heroFadeIn 1s ease 0.7s both;
+}
+
+.scroll-hint {
+  position: absolute;
+  bottom: 32px;
+  right: 60px;
+  color: rgba(255,255,255,0.35);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  writing-mode: vertical-rl;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  opacity: 0;
+  animation: heroFadeIn 1s ease 1.2s both;
+}
+
+.scroll-hint::before {
+  content: '';
+  width: 1px;
+  height: 48px;
+  background: rgba(255,255,255,0.2);
+  display: block;
+}
+
+/* ─── NAV ─── */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--sea);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 60px;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+
+.nav-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem;
+  color: var(--white);
+  text-decoration: none;
+  padding: 18px 0;
+}
+
+nav ul {
+  display: flex;
+  list-style: none;
+  gap: 0;
+}
+
+nav a {
+  display: block;
+  padding: 18px 18px;
+  color: rgba(255,255,255,0.55);
+  text-decoration: none;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 500;
+  transition: color 0.2s;
+  border-bottom: 2px solid transparent;
+}
+
+nav a:hover {
+  color: var(--white);
+  border-bottom-color: var(--stone);
+}
+
+/* ─── SECTIONS ─── */
+.section {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 96px 60px;
+}
+
+.section + .section { border-top: 1px solid rgba(0,0,0,0.07); }
+
+.label {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--rust);
+  margin-bottom: 24px;
+}
+
+h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 400;
+  line-height: 1.15;
+  margin-bottom: 32px;
+  color: var(--dark);
+}
+
+h2 em { font-style: italic; color: var(--rust); }
+
+p {
+  font-size: 16px;
+  font-weight: 300;
+  line-height: 1.85;
+  color: var(--mid);
+  max-width: 700px;
+  margin-bottom: 18px;
+}
+
+/* ─── INTRO ─── */
+.intro-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: start;
+}
+
+.intro-stat-row {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1px;
+  background: rgba(0,0,0,0.08);
+  border: 1px solid rgba(0,0,0,0.08);
+  margin-top: 48px;
+}
+
+.stat {
+  background: var(--white);
+  padding: 28px 24px;
+  text-align: center;
+}
+
+.stat-n {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.6rem;
+  color: var(--sea);
+  display: block;
+  line-height: 1;
+}
+
+.stat-l {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--mid);
+  margin-top: 6px;
+  display: block;
+}
+
+/* ─── ZNAMENITOSTI ─── */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  background: rgba(0,0,0,0.07);
+  margin-top: 48px;
+}
+
+.card {
+  background: var(--white);
+  padding: 40px 32px;
+  position: relative;
+  transition: background 0.25s;
+}
+
+.card:hover { background: var(--sky); }
+
+.card-icon {
+  font-size: 1.6rem;
+  margin-bottom: 18px;
+}
+
+.card-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem;
+  font-weight: 400;
+  color: var(--dark);
+  margin-bottom: 12px;
+  line-height: 1.3;
+}
+
+.card p {
+  font-size: 14px;
+  line-height: 1.75;
+  margin: 0;
+}
+
+.card-tag {
+  display: inline-block;
+  margin-top: 16px;
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--rust);
+  font-weight: 500;
+}
+
+/* ─── PRIRODA ─── */
+.priroda-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  background: rgba(0,0,0,0.07);
+  margin-top: 48px;
+}
+
+.priroda-card {
+  background: var(--sea);
+  color: var(--white);
+  padding: 48px 40px;
+  position: relative;
+  overflow: hidden;
+}
+
+.priroda-card:nth-child(even) {
+  background: #264d6b;
+}
+
+.priroda-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 80% 80%, rgba(201,184,154,.15) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.priroda-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  color: var(--stone);
+  margin-bottom: 14px;
+}
+
+.priroda-card p {
+  color: rgba(255,255,255,0.65);
+  font-size: 14.5px;
+  max-width: none;
+}
+
+/* ─── POVIJEST TIMELINE ─── */
+.timeline { margin-top: 48px; }
+
+.tl-item {
+  display: grid;
+  grid-template-columns: 100px 1fr;
+  gap: 32px;
+  padding: 28px 0;
+  border-bottom: 1px solid rgba(0,0,0,0.07);
+  align-items: start;
+}
+
+.tl-item:last-child { border-bottom: none; }
+
+.tl-year {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--rust);
+  padding-top: 2px;
+}
+
+.tl-body strong {
+  display: block;
+  font-size: 15.5px;
+  font-weight: 500;
+  color: var(--dark);
+  margin-bottom: 5px;
+}
+
+.tl-body span {
+  font-size: 14px;
+  color: var(--mid);
+  line-height: 1.7;
+}
+
+/* ─── HRANA ─── */
+.food-section {
+  background: var(--sea);
+  color: var(--white);
+}
+
+.food-inner {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 96px 60px;
+}
+
+.food-inner .label { color: var(--stone); }
+.food-inner h2 { color: var(--white); }
+.food-inner p { color: rgba(255,255,255,0.65); max-width: 600px; }
+
+.food-list {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2px;
+  background: rgba(255,255,255,0.08);
+  margin-top: 48px;
+}
+
+.food-item {
+  background: rgba(255,255,255,0.04);
+  padding: 28px 24px;
+  border-top: 2px solid transparent;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.food-item:hover {
+  background: rgba(255,255,255,0.08);
+  border-top-color: var(--stone);
+}
+
+.food-emoji { font-size: 1.5rem; margin-bottom: 12px; }
+
+.food-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem;
+  color: var(--stone);
+  margin-bottom: 8px;
+}
+
+.food-desc {
+  font-size: 13px;
+  color: rgba(255,255,255,0.5);
+  line-height: 1.6;
+}
+
+/* ─── PRAKTIČNO ─── */
+.prakticno-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 48px;
+}
+
+.prak-card {
+  border: 1px solid rgba(0,0,0,0.09);
+  background: var(--white);
+  padding: 32px 28px;
+}
+
+.prak-icon { font-size: 1.4rem; margin-bottom: 14px; }
+
+.prak-title {
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--dark);
+  margin-bottom: 10px;
+}
+
+.prak-card p { font-size: 14px; margin: 0; }
+
+/* ─── FOOTER ─── */
+footer {
+  background: var(--dark);
+  color: rgba(255,255,255,0.3);
+  text-align: center;
+  padding: 40px 60px;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+}
+
+footer span { color: var(--stone); }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 900px) {
+  .hero-content, nav, .section, .food-inner, .food-inner { padding-left: 28px; padding-right: 28px; }
+  .scroll-hint { display: none; }
+  .intro-grid, .cards, .priroda-grid, .food-list, .prakticno-grid { grid-template-columns: 1fr; }
+  .cards, .priroda-grid, .food-list { gap: 2px; }
+  .intro-stat-row { grid-template-columns: 1fr 1fr; }
+  nav ul { display: none; }
+}
+```
+
+  </style>
+</head>
+<body>
+
+<!-- HERO -->
+
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="stars"></div>
+  <div class="wave wave-1"></div>
+  <div class="wave wave-2"></div>
+  <div class="wave wave-3"></div>
+
+  <div class="hero-content">
+    <div class="hero-kicker">Hrvatska · Dalmacija · Jadran</div>
+    <h1>Šibenik —<br><em>Krešimirov</em><br>grad</h1>
+    <p class="hero-sub">Najstariji samorodni hrvatski grad na Jadranu. Tisuću godina kamena, mora i povijesti.</p>
+  </div>
+
+  <div class="scroll-hint">Istraži</div>
+</div>
+
+<!-- NAV -->
+
+<nav>
+  <a class="nav-logo" href="#">Šibenik</a>
+  <ul>
+    <li><a href="#o-gradu">O gradu</a></li>
+    <li><a href="#znamenitosti">Znamenitosti</a></li>
+    <li><a href="#priroda">Priroda</a></li>
+    <li><a href="#povijest">Povijest</a></li>
+    <li><a href="#gastronomija">Gastronomija</a></li>
+    <li><a href="#planiranje">Planiranje</a></li>
+  </ul>
+</nav>
+
+<!-- O GRADU -->
+
+<div id="o-gradu">
+  <div class="section">
+    <div class="label">O gradu</div>
+    <div class="intro-grid">
+      <div>
+        <h2>Grad koji su osnovali<br><em>sami Hrvati</em></h2>
+        <p>
+          Šibenik je smješten na središnjem dijelu hrvatske obale Jadrana, u razvedenom zaljevu u koji utječe rijeka Krka. Za razliku od većine dalmatinskih gradova, nije ga utemeljila antička civilizacija — nastao je kao starohrvatski castrum, podno tvrđave sv. Mihovila, što ga čini jedinstvenim.
+        </p>
+        <p>
+          Grad se može pohvaliti s čak 24 crkve, četiri tvrđave, šest manastira i 2851 kamenom gradskom stepenicom. Katedrala sv. Jakova i tvrđava sv. Nikole dio su UNESCO-ove svjetske baštine.
+        </p>
+      </div>
+      <div>
+        <p>
+          Šibenik je rodni grad košarkaškog genija Dražena Petrovića, vizionara Fausta Vrančića koji je osmislio prvi padobran u povijesti, te brojnih renesansnih književnika, glazbenika i graditelja. Danas je živahno turističko odredište s bogatom kulturnom scenom i dva nacionalna parka u neposrednoj blizini.
+        </p>
+        <div class="intro-stat-row">
+          <div class="stat">
+            <span class="stat-n">1066.</span>
+            <span class="stat-l">Prva pisana potvrda</span>
+          </div>
+          <div class="stat">
+            <span class="stat-n">2</span>
+            <span class="stat-l">UNESCO baštine</span>
+          </div>
+          <div class="stat">
+            <span class="stat-n">4</span>
+            <span class="stat-l">Tvrđave</span>
+          </div>
+          <div class="stat">
+            <span class="stat-n">24</span>
+            <span class="stat-l">Crkve</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ZNAMENITOSTI -->
+
+<div id="znamenitosti" style="background: var(--sand);">
+  <div class="section">
+    <div class="label">Što posjetiti</div>
+    <h2>Znamenitosti<br><em>koje ne smijete propustiti</em></h2>
+    <div class="cards">
+
+```
+  <div class="card">
+    <div class="card-icon">⛪</div>
+    <div class="card-title">Katedrala sv. Jakova</div>
+    <p>Remek-djelo gradjena od 1431. do 1535. godine — jedina katedrala u Europi sagrađena u cijelosti od kamena, bez ikakvog drugog materijala. Na apsidama se ističe 71 kamena glava, navodno portreti stvarnih suvremenika Juraja Dalmatinca.</p>
+    <span class="card-tag">UNESCO baština · 2000.</span>
+  </div>
+
+  <div class="card">
+    <div class="card-icon">🏰</div>
+    <div class="card-title">Tvrđava sv. Nikole</div>
+    <p>Najznačajnija renesansna tvrđava na istočnoj obali Jadrana, smještena na ulazu u Kanal sv. Ante. Sagrađena sredinom 16. st. prema planovima mletačkog arhitekta Sanmichellia radi zaštite luke od turske opasnosti s mora.</p>
+    <span class="card-tag">UNESCO baština · 2017.</span>
+  </div>
+
+  <div class="card">
+    <div class="card-icon">🏯</div>
+    <div class="card-title">Tvrđava Barone</div>
+    <p>Izgrađena 1646. na brdu Vidakuša pred veliki osmanski napad. Posjetitelji mogu kroz tehnologiju proširene stvarnosti doživjeti opsadu iz 1647. godine, a hologram Juraja Dalmatinca vodi ih kroz dijelove tvrđave.</p>
+    <span class="card-tag">17. stoljeće · AR iskustvo</span>
+  </div>
+
+  <div class="card">
+    <div class="card-icon">🗼</div>
+    <div class="card-title">Tvrđava sv. Mihovila</div>
+    <p>Najstarija od četiri šibenske tvrđave, smještena 70 metara iznad mora. S njezinih zidina pruža se nevjerojatan panoramski pogled na Krku i cijeli Šibenski zaljev — posebno zapanjujući u sumrak.</p>
+    <span class="card-tag">Najstarija tvrđava</span>
+  </div>
+
+  <div class="card">
+    <div class="card-icon">🚶</div>
+    <div class="card-title">Kanal sv. Ante</div>
+    <p>Predivna 2,5 km duga šetnica otvorena 2013. godine, koja spaja luku s otvorenim morem. Okružena je šumama alepskog bora, a more u ovom dijelu Jadrana posebno je bogato školjkama i ribom.</p>
+    <span class="card-tag">Šetnica · Priroda</span>
+  </div>
+
+  <div class="card">
+    <div class="card-icon">💧</div>
+    <div class="card-title">Četiri bunara</div>
+    <p>Javna cisterna i četiri bunara koje je nadzirao sam Juraj Dalmatinac, sagrađeni 1446. za opskrbu vodom u sušnim i ratnim vremenima. Mogla je pohraniti 28.000 barila vode, a financirana je posebnim porezom.</p>
+    <span class="card-tag">Juraj Dalmatinac · 1446.</span>
+  </div>
+
+</div>
+```
+
+  </div>
+</div>
+
+<!-- PRIRODA -->
+
+<div id="priroda">
+  <div class="section">
+    <div class="label">Priroda i okolica</div>
+    <h2>Dva nacionalna parka<br><em>na dlanu</em></h2>
+    <p>Šibenik je jedinstveno turističko odredište — u neposrednoj blizini nalaze se čuda hrvatske prirode koja privlače posjetitelje iz cijelog svijeta.</p>
+    <div class="priroda-grid">
+
+```
+  <div class="priroda-card">
+    <div class="priroda-title">🌊 Nacionalni park Krka</div>
+    <p>Jedna od najljepših kraških rijeka Hrvatske teče upravo prema Šibeniku. Park je poznat po impresivnim slapovima Skradinski buk i Roški slap, te čistim jezerima pogodnim za kupanje. U samom parku nalazi se i rijeke otočić Visovac s franjevačkim samostanom.</p>
+  </div>
+
+  <div class="priroda-card">
+    <div class="priroda-title">🏝️ Nacionalni park Kornati</div>
+    <p>Arhipelag od 89 otoka, otočića i hridi — jedan od najgušćih u Sredozemlju. Kornati su raj za jedrenje, ronjenje i potpuni bijeg od civilizacije. Kristalno čisto more i dramatični klif-krajolik čine ga jednim od najfotografiranije mjesta u Europi.</p>
+  </div>
+
+  <div class="priroda-card">
+    <div class="priroda-title">🦅 Sokolarski centar Dubrava</div>
+    <p>Smješten u borovoj šumi 8 km od centra, centar nudi jedinstven susret s divljim sokovima i drugim grabežljivcima. Posjetitelji mogu promatrati let ovih veličanstvenih ptica izbliza, a centar se brine i o njezi povrijeđenih životinja.</p>
+  </div>
+
+  <div class="priroda-card">
+    <div class="priroda-title">🌿 Vrt sv. Lovre</div>
+    <p>Jedini samostanski mediteranski vrt te vrste u cijeloj Hrvatskoj, obnovljen 2007. nakon gotovo sto godina zaborava. U središtu je zdenac, a oko njega rastu autohtono ljekovito i začinsko mediteransko bilje. Savršen kutak tišine u srcu grada.</p>
+  </div>
+
+</div>
+```
+
+  </div>
+</div>
+
+<!-- POVIJEST -->
+
+<div id="povijest" style="background: var(--white);">
+  <div class="section">
+    <div class="label">Kroz povijest</div>
+    <h2>Tisuću godina<br><em>kamena i mora</em></h2>
+    <div class="timeline">
+
+```
+  <div class="tl-item">
+    <div class="tl-year">1066.</div>
+    <div class="tl-body">
+      <strong>Prva pisana potvrda</strong>
+      <span>Šibenik se po prvi put spominje na Božić u darovnici kralja Petra Krešimira IV. Zbog toga nosi naziv "Krešimirov grad" — i jedini je grad na Jadranu koji su osnovali sami Hrvati.</span>
+    </div>
+  </div>
+
+  <div class="tl-item">
+    <div class="tl-year">1298.</div>
+    <div class="tl-body">
+      <strong>Uspostavljena biskupija</strong>
+      <span>Šibenik dobiva vlastitu biskupiju bulom pape Bonifacija VIII, čime stječe pravi status grada u srednjovjekovnom smislu. Osnovan je prvi biskup fr. Martin Rabljanin.</span>
+    </div>
+  </div>
+
+  <div class="tl-item">
+    <div class="tl-year">1431.</div>
+    <div class="tl-body">
+      <strong>Početak izgradnje Katedrale</strong>
+      <span>Počinje gradnja katedrale sv. Jakova koja će trajati više od sto godina. U njoj su radili i najveći majstori svoga doba — Juraj Dalmatinac i Nikola Firentinac. Dovršena je 1535. kao jedinstven kameni monolith europske arhitekture.</span>
+    </div>
+  </div>
+
+  <div class="tl-item">
+    <div class="tl-year">1647.</div>
+    <div class="tl-body">
+      <strong>Obrana od Osmanlija</strong>
+      <span>Šibenik odolijevao velikom osmanskom napadu od više od 25.000 vojnika. Branitelji su uz pomoć novoizgrađenih tvrđava Barone i sv. Ivan uspješno odbili napad — jedan od najvećih vojnih uspjeha dalmatinske povijesti.</span>
+    </div>
+  </div>
+
+  <div class="tl-item">
+    <div class="tl-year">1895.</div>
+    <div class="tl-body">
+      <strong>Elektrifikacija — prvi u svijetu</strong>
+      <span>Na rijeci Krki puštena je u pogon hidroelektrana Jaruga — najstarija u Europi i druga na svijetu. Zahvaljujući tome, Šibenik postaje prvi grad na svijetu s javnom izmjeničnom rasvjetom, ispred čak New Yorka i Londona.</span>
+    </div>
+  </div>
+
+  <div class="tl-item">
+    <div class="tl-year">2000.</div>
+    <div class="tl-body">
+      <strong>UNESCO baština</strong>
+      <span>Katedrala sv. Jakova uvrštena je na UNESCO-ov popis svjetske kulturne baštine. Godine 2017. pridružuje joj se i tvrđava sv. Nikole — Šibenik je jedan od rijetkih gradova s dva zasebna UNESCO objekta.</span>
+    </div>
+  </div>
+
+</div>
+```
+
+  </div>
+</div>
+
+<!-- GASTRONOMIJA -->
+
+<div id="gastronomija" class="food-section">
+  <div class="food-inner">
+    <div class="label">Gastronomija</div>
+    <h2>Okusi <em>Dalmacije</em><br>na tanjuru</h2>
+    <p>Šibenska kuhinja odražava dušu grada — mediteranska, jednostavna, ali bogata okusima mora i kamenih brdovitih krajobraza.</p>
+    <div class="food-list">
+      <div class="food-item">
+        <div class="food-emoji">🐟</div>
+        <div class="food-name">Riba na sve načine</div>
+        <p class="food-desc">Grilled, pečena ispod peke ili marinirana — svježa jadranska riba osnova je svakoga obroka.</p>
+      </div>
+      <div class="food-item">
+        <div class="food-emoji">🐑</div>
+        <div class="food-name">Janjetina s bižima</div>
+        <p class="food-desc">Dalmatinska klassika — mlada janjetina pečena s graškom, autohtona kombinacija koja traje stoljećima.</p>
+      </div>
+      <div class="food-item">
+        <div class="food-emoji">⭐</div>
+        <div class="food-name">Restoran Pelegrini</div>
+        <p class="food-desc">Višestruko proglašen najboljim hrvatskim restoranom, okrunjen Michelinovom zvjezdicom. Gastronomija na razini svjetske scene.</p>
+      </div>
+      <div class="food-item">
+        <div class="food-emoji">🍷</div>
+        <div class="food-name">Lokalne konobe</div>
+        <p class="food-desc">Konobe Šimun, Marenda i Nostalgija nude autentičan dalmatinski doživljaj u opuštenom ambijentu starih kamenih zidova.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PLANIRANJE -->
+
+<div id="planiranje">
+  <div class="section">
+    <div class="label">Praktične informacije</div>
+    <h2>Planirajte<br><em>posjet</em></h2>
+    <div class="prakticno-grid">
+      <div class="prak-card">
+        <div class="prak-icon">☀️</div>
+        <div class="prak-title">Kada posjetiti</div>
+        <p>Lipanj i rujan idealni su — more je toplo, gužve manje nego u srpnju i kolovozu. Za kulturne posjetitelje, proljeće i jesen nude ugodne temperature i mirnu atmosferu.</p>
+      </div>
+      <div class="prak-card">
+        <div class="prak-icon">🚗</div>
+        <div class="prak-title">Kako doći</div>
+        <p>Najbliži aerodromi su Split (85 km) i Zadar (80 km). Autocestom A1 iz Zagreba oko 3.5 sata. Šibenik ima i autobusnu stanicu i pristanište za brodove.</p>
+      </div>
+      <div class="prak-card">
+        <div class="prak-icon">🗺️</div>
+        <div class="prak-title">Kretanje po gradu</div>
+        <p>Stara gradska jezgra idealna je za hodanje — uske kaldrmisane uličice i 2851 kamena stepenica dio su šarma. Za Kornate i Krku preporuča se izlet brodom ili automobilom.</p>
+      </div>
+      <div class="prak-card">
+        <div class="prak-icon">🎭</div>
+        <div class="prak-title">Kultura i događanja</div>
+        <p>Međunarodna dječja smotrana folklora, Večeri dalmatinske šansone, koncerti na tvrđavama Barone i sv. Mihovila — ljetni kulturni program iznimno je bogat.</p>
+      </div>
+      <div class="prak-card">
+        <div class="prak-icon">🏖️</div>
+        <div class="prak-title">Plaže i more</div>
+        <p>Šibenik ima brojne plaže — Banj u samom gradu, te ljepše na obližnjim otocima. Voda je kristalno čista, a Kornati nude najdivlji i najnetraženiji doživljaj.</p>
+      </div>
+      <div class="prak-card">
+        <div class="prak-icon">💡</div>
+        <div class="prak-title">Zanimljiva činjenica</div>
+        <p>Šibenik je 1895. bio prvi grad na <em>svijetu</em> s javnom izmjeničnom rasvjetom — ispred New Yorka! Zahvaljujući hidroelektrani na rijeci Krki, pretekao je čitavu planetu.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+
+<footer>
+  <p><span>Šibenik</span> — Krešimirov grad · Dalmacija · Hrvatska &nbsp;·&nbsp; Turizam, kultura i povijest na jednom mjestu</p>
+</footer>
+
+</body>
+</html>
